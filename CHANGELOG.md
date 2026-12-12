@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 2026.12.0
+
+- ✨ **Added**: `color_gradient` option (visual editor: "Smooth color gradient on the bars"): the color bars blend smoothly from one color to the next instead of showing solid segments. The thresholds, labels and marker are unchanged, and the marker takes the color of the gradient at its position. Off by default. [[#268](https://github.com/dckiller51/lovelace-body-miscale-card/issues/268)]
+
 ## 2026.11.2
 
 - ✨ **Added**: "Decimals" field in the visual editor for each numeric body element and profile data item, to set the `precision` option (0–3) without YAML. The help text shows the default, and clearing the field goes back to it. [[#252](https://github.com/dckiller51/lovelace-body-miscale-card/pull/252)]

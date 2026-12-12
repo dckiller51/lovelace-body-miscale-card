@@ -133,6 +133,7 @@ export interface BodymiscaleCardConfig {
   };
   unit?: boolean;
   auto_severity?: boolean;
+  color_gradient?: boolean;
   color?: string;
   buttons: boolean | Record<string, any>;
   attributes: Record<string, RenderAttributeData>;

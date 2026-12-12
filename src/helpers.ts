@@ -149,3 +149,60 @@ export function keepCustomStyle(key: string, configured: any, computed: any[]): 
     label: configured[i]?.label && configured[i].label !== def[i]?.label ? configured[i].label : seg.label,
   }));
 }
+
+/* ------------------------------------------------------------------------
+ * Smooth color gradient for the color bars (`color_gradient`, #268).
+ * Each segment's color is placed at the middle of the segment, so the
+ * colors blend across the thresholds instead of changing abruptly.
+ * --------------------------------------------------------------------- */
+export interface GradientStop {
+  percent: number;
+  color: string; // #rrggbb
+}
+
+const HEX_COLOR = /^#([0-9a-f]{6})$/i;
+
+const hexToRgb = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+const rgbToHex = (rgb: number[]): string =>
+  '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('');
+
+/** Stops at the middle of each segment; undefined if a color is not a #rrggbb value. */
+export function gradientStops(
+  segments: { from: number; to: number; color: string }[],
+  min: number,
+  max: number,
+): GradientStop[] | undefined {
+  const range = max - min;
+  if (range <= 0 || segments.length < 2) return undefined;
+  if (!segments.every((seg) => HEX_COLOR.test(seg.color))) return undefined;
+  return segments.map((seg) => ({
+    percent: (((seg.from + seg.to) / 2 - min) / range) * 100,
+    color: seg.color,
+  }));
+}
+
+/** CSS linear-gradient for the whole bar. */
+export function gradientCss(stops: GradientStop[]): string {
+  const parts = stops.map((s) => `${s.color} ${s.percent.toFixed(2)}%`);
+  return `linear-gradient(to right, ${stops[0].color} 0%, ${parts.join(', ')}, ${
+    stops[stops.length - 1].color
+  } 100%)`;
+}
+
+/** Color of the gradient at `percent` (0-100). */
+export function gradientColorAt(stops: GradientStop[], percent: number): string {
+  if (percent <= stops[0].percent) return stops[0].color;
+  const last = stops[stops.length - 1];
+  if (percent >= last.percent) return last.color;
+  const i = stops.findIndex((s) => s.percent >= percent);
+  const a = stops[i - 1];
+  const b = stops[i];
+  const t = (percent - a.percent) / (b.percent - a.percent || 1);
+  const ca = hexToRgb(a.color);
+  const cb = hexToRgb(b.color);
+  return rgbToHex(ca.map((c, k) => c + (cb[k] - c) * t));
+}

@@ -1053,6 +1053,7 @@ export const defaultCardConfig: Partial<BodymiscaleCardConfig> = {
   dual_impedance: false,
   unit: false,
   auto_severity: false,
+  color_gradient: false,
   theme: true,
   show_name: true,
   show_states: true,

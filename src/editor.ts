@@ -156,6 +156,7 @@ export class BodymiscaleCardEditor
       ${config.model ? this.renderSwitch('dual_impedance', config) : nothing}
       ${this.renderSwitch('unit', config)}
       ${this.renderSwitch('auto_severity', config)}
+      ${this.renderSwitch('color_gradient', config)}
       ${this.renderSwitch('theme', config)}
 
       <p class="page-title">

@@ -78,6 +78,7 @@ export default function buildConfig(
     dual_impedance: config.dual_impedance ?? false,
     unit: config.unit ?? false,
     auto_severity: config.auto_severity ?? false,
+    color_gradient: config.color_gradient ?? false,
     theme: config.theme ?? true,
     show_name: config.show_name ?? true,
     show_states: config.show_states ?? true,

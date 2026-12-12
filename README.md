@@ -55,6 +55,7 @@ to `<config>/www/images/bodyscoreIcon` or configure your own preferred path.
 | attributes | [Entity Data](#entity data) | _(see below)_   | Set to `false` to hide all attributes                                  |
 | buttons    | [Button Data](#button data) | _(see below)_   | Set to `false` to hide button row                                      |
 | auto_severity | bool                     | `false`         | Personal color bar thresholds, see [Personal thresholds](#personal-thresholds) |
+| color_gradient | bool                   | `false`         | Smooth color gradient on the color bars instead of solid segments. The thresholds, labels and marker stay the same; the marker takes the color of the gradient at its position |
 
 ### Entity Data
 
