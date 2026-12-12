@@ -13,7 +13,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { computeCssColor } from './compute-color';
 import buildConfig from './config';
 import { defaultCardConfig } from './const';
-import { filterByImpedance, formatMeasurementTime, isDefaultSeverity, keepCustomStyle } from './helpers';
+import { filterByImpedance, formatMeasurementTime, isDefaultSeverity, keepCustomStyle, gradientColorAt, gradientCss, gradientStops } from './helpers';
 import localize from './localize';
 import { getAutoSeverity } from './severity-profiles';
 import styles from './styles.css';
@@ -534,11 +534,25 @@ export class BodymiscaleCard extends LitElement {
       return nothing;
     }
   
+    // Smooth color gradient instead of solid segments (#268)
+    const stops = this.config.color_gradient
+      ? gradientStops(
+          filteredSeverity.map((seg: any) => ({
+            from: parseFloat(seg.from) || calculatedMin,
+            to: parseFloat(seg.to) || calculatedMax,
+            color: computeCssColor(seg.color),
+          })),
+          calculatedMin,
+          calculatedMax,
+        )
+      : undefined;
+
     const segmentsHtml = filteredSeverity.map((segment: any, index: number) => {
       const from = parseFloat(segment.from) || calculatedMin;
       const to = parseFloat(segment.to) || calculatedMax;
       const widthPercent = ((to - from) / range) * 100;
       const color = computeCssColor(segment.color) || 'gray';
+      const background = stops ? 'transparent' : color;
       const showAbove = data.showabovelabels !== "false";
       const showBelow = data.showbelowlabels !== "false";
       const segmentLabelAbove = showAbove && index !== filteredSeverity.length - 1
@@ -549,7 +563,7 @@ export class BodymiscaleCard extends LitElement {
         : nothing;
   
       return html`
-        <div class="colorbar-segment" style="width: ${widthPercent}%; background-color: ${color}; border-radius: ${index === 0 ? '4px 0 0 4px' : index === filteredSeverity.length - 1 ? '0 4px 4px 0' : '0'};">
+        <div class="colorbar-segment" style="width: ${widthPercent}%; background-color: ${background}; border-radius: ${index === 0 ? '4px 0 0 4px' : index === filteredSeverity.length - 1 ? '0 4px 4px 0' : '0'};">
           ${segmentLabelAbove}
           ${segmentLabelBelow}
         </div>
@@ -566,10 +580,12 @@ export class BodymiscaleCard extends LitElement {
           : filteredSeverity.find(
               (s: any) => value >= (parseFloat(s.from) || calculatedMin) && value <= (parseFloat(s.to) || calculatedMax)
             );
-    const markerColor = computeCssColor(activeSegment?.color) || 'var(--primary-color)';
+    const markerColor = stops
+      ? gradientColorAt(stops, markerPercent)
+      : computeCssColor(activeSegment?.color) || 'var(--primary-color)';
   
     const barHtml = html`
-      <div class="bar-inner">
+      <div class="bar-inner" style=${stops ? `background: ${gradientCss(stops)};` : ''}>
         ${segmentsHtml}
         <div class="bar-marker-wrapper" style="left: clamp(10px, ${markerPercent}%, calc(100% - 10px));">
           <div class="bar-marker" style="border-color: ${markerColor};"></div>
