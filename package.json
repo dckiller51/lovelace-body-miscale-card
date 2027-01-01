@@ -41,7 +41,7 @@
     "@types/estree": "^1.0.11",
     "@types/json-schema": "^7.0.15",
     "@types/resolve": "^1.20.6",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
