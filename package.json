@@ -45,7 +45,7 @@
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-import-x": "^4.18.1",
+    "eslint-plugin-import-x": "^4.20.5",
     "globals": "^17.13.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
